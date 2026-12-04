@@ -41,7 +41,7 @@ def wavy(w,h,N=1600):
         elif t<2*w+h:x,y,nx,ny=w-(t-w-h),h,0,1
         else:x,y,nx,ny=0,h-(t-2*w-h),-1,0
         u=t/per*6.2832
-        k=9*math.sin(u*11+p[0])+5*math.sin(u*19+p[1])+2*math.sin(u*31+p[2])
+        k=8*math.sin(u*9+p[0])+4*math.sin(u*15+p[1])
         k*=1.0 if ny!=0 else 1.2
         pts.append((x+nx*k,y+ny*k))
     return 'M'+'L'.join(f'{a:.1f} {b:.1f}' for a,b in pts)+'Z'
@@ -57,7 +57,7 @@ html=f'''<!DOCTYPE html><html><head><meta charset="utf-8"><link href="https://fo
 <svg id="p1" xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">
 <defs>
 <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3f1ee"/><stop offset="1" stop-color="#e4e0db"/></linearGradient>
-<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .5 0 0 0 0 .42 0 0 0 0 .3 0 0 0 .16 0" result="c"/><feComposite in="c" in2="SourceAlpha" operator="in"/></filter>
+<linearGradient id="lite" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#b9a47a" stop-opacity=".18"/></linearGradient><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .5 0 0 0 0 .42 0 0 0 0 .3 0 0 0 .16 0" result="c"/><feComposite in="c" in2="SourceAlpha" operator="in"/></filter>
 <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="10" dy="18" stdDeviation="16" flood-color="#3b2a22" flood-opacity=".28"/></filter>
 <filter id="shs" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="3" dy="6" stdDeviation="5" flood-color="#3b2a22" flood-opacity=".35"/></filter>
 <filter id="ink"><feTurbulence baseFrequency=".04" numOctaves="2" seed="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.5"/></filter>
@@ -65,17 +65,17 @@ html=f'''<!DOCTYPE html><html><head><meta charset="utf-8"><link href="https://fo
 </defs>
 <rect width="{W}" height="{H}" fill="url(#bg)"/>
 <g transform="translate({(W-CW)/2} {(H-CH)/2}) rotate(0)">
-<path d="{card}" fill="#f2ead6" filter="url(#sh)"/><path d="{card}" fill="#f2ead6" filter="url(#grain)"/>
+<path d="{card}" fill="#f2ead6" filter="url(#sh)"/><path d="{card}" fill="#f2ead6" filter="url(#grain)"/><path d="{card}" fill="url(#lite)"/>
 </g>
 <g id="art">
 {sp}
 <g filter="url(#txt)"><text class="t" x="600" y="850" font-size="200" text-anchor="middle">Merry</text>
 <text class="t" x="610" y="1000" font-size="200" text-anchor="middle">Christmas</text>
 <text class="t" x="585" y="1180" font-size="108" text-anchor="middle" transform="rotate(-4 585 1180)">Abigail</text></g>
-{st('nut',300,560,.52,-5)}
-{st('bow',895,540,.52,8)}
-{st('disco',600,500,.42,0)}
-{st('tree',335,1275,.52,-3)}
+{st('nut',305,565,.56,-5)}
+{st('bow',890,545,.56,8)}
+{st('disco',600,505,.55,0)}
+{st('tree',350,1275,.56,-4)}
 {st('ginger',850,1295,.5,6)}
 </g></svg>
 <svg id="p2" xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">
