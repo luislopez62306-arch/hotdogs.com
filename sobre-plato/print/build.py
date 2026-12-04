@@ -2,9 +2,35 @@ import json,math,random
 S=json.load(open('stickers.json'));random.seed(11)
 INK={'r':'#7a2432','g':'#23362b'}
 def st(k,cx,cy,scale,rot=0,shadow=True):
+    if k=='tree':
+        w,h,sil,ink=tree_svg();sc=scale*980/h*.9
+        return f'<g transform="translate({cx} {cy}) rotate({rot}) scale({sc}) translate({-w/2} {-h/2})" filter="url(#shs)"><path d="{sil}" fill="#fffdf8" stroke="#fffdf8" stroke-width="26" stroke-linejoin="round"/><g fill="none" stroke="#23362b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#ink)">{ink}</g></g>'
     d=S[k];w,h=d['w'],d['h']
     return f'''<g transform="translate({cx} {cy}) rotate({rot}) scale({scale}) translate({-w/2} {-h/2})" {'filter="url(#shs)"' if shadow else ''}>
 <path d="{d['sil']}" fill="#fffdf8" fill-rule="evenodd" stroke="#f1ece2" stroke-width="2"/><path d="{d['ink']}" fill="{INK[d['color']]}" fill-rule="evenodd" filter="url(#ink)"/></g>'''
+
+def tree_svg():
+    rnd=random.Random(5);W,H=230,440;cx=W/2
+    out=[]
+    def bow(x,y,sc,rot):
+        return f'<g transform="translate({x:.1f} {y:.1f}) rotate({rot:.0f}) scale({sc:.2f})"><path d="M0 0 C-8 -11 -19 -8 -17 0 C-15 8 -6 5 0 0 C6 5 15 8 17 0 C19 -8 8 -11 0 0Z M0 0 C-3 8 -8 14 -12 20 M0 0 C3 8 9 14 13 19 M-9 -3 C-11 1 -9 3 -6 3 M9 -3 C11 1 9 3 6 3"/></g>'
+    def sq(x,y,L,rot):
+        n=max(2,int(L/11));d=f'M{-L/2:.1f} 0'+''.join(f' q5.5 {-7 if i%2==0 else 7} 11 0' for i in range(n))
+        return f'<path transform="translate({x:.1f} {y:.1f}) rotate({rot:.0f})" d="{d}"/>'
+    y=70;row=0
+    while y<H-26:
+        half=(y-8)/(H-34)*(W/2-20)
+        n=max(1,int(half*2/30))
+        xs=[cx-half+ (i+.5)*(half*2/n) for i in range(n)]
+        for i,x in enumerate(xs):
+            if (i+row)%2==0:out.append(bow(x+rnd.uniform(-5,5),y+rnd.uniform(-4,4),rnd.uniform(.7,.9),rnd.uniform(-25,25)))
+            else:out.append(sq(x+rnd.uniform(-4,4),y+rnd.uniform(-4,6),rnd.uniform(24,38),rnd.uniform(-10,10)))
+        y+=25;row+=1
+    top=f'<g transform="translate({cx} 34) scale(1.25)"><path d="M0 0 C-8 -11 -19 -8 -17 0 C-15 8 -6 5 0 0 C6 5 15 8 17 0 C19 -8 8 -11 0 0Z M0 0 C-3 8 -8 14 -12 20 M0 0 C3 8 9 14 13 19 M0 -12 V-20 M-5 -16 L5 -8 M5 -16 L-5 -8"/></g>'
+    sil=f'M{cx} 14 L{W-22} 418 L{W-30} 428 L30 428 L22 418Z'
+    ink=''.join(out)+top
+    return W,H,sil,ink
+
 def wavy(w,h,N=1600):
     per=2*(w+h);pts=[]
     p=[random.uniform(0,6.28) for _ in range(6)]
