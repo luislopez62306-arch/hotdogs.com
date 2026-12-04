@@ -1,0 +1,121 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;box-sizing:border-box}
+body{background:#ddd}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;
+ background:radial-gradient(120% 80% at 30% 10%,#fbf9f6 0%,#ece8e3 60%,#d9d4ce 100%)}
+.s>svg{position:absolute;inset:0}
+.ink{fill:none;stroke:#7b2a35;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.inkg{fill:none;stroke:#2f4a3c;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.die{fill:#fffdf8;stroke:#fffdf8;stroke-width:12;stroke-linejoin:round}
+.script{font-family:'Pinyon Script',cursive;fill:#6e2230}
+.diew *{fill:#fffdf8!important;stroke:#fffdf8!important;stroke-width:13!important;stroke-linejoin:round}
+.paper{fill:#f6efdf}
+</style></head><body>
+<div class="s" id="s">
+<svg viewBox="0 0 1080 1350" width="1080" height="1350" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .4  0 0 0 0 .33  0 0 0 0 .27  0 0 0 .22 0" result="c"/><feComposite in="c" in2="SourceAlpha" operator="in"/></filter>
+ <filter id="fib"><feTurbulence type="fractalNoise" baseFrequency=".02 .5" numOctaves="3" seed="8"/><feColorMatrix values="0 0 0 0 .55  0 0 0 0 .45  0 0 0 0 .35  0 0 0 .14 0"/></filter>
+ <filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="6" dy="14" stdDeviation="11" flood-color="#3b2a22" flood-opacity=".28"/></filter>
+ <filter id="shs" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="2" dy="5" stdDeviation="3.5" flood-color="#3b2a22" flood-opacity=".35"/></filter>
+ <filter id="wob"><feTurbulence baseFrequency=".05" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.2"/></filter>
+
+ <!-- STICKERS (viewBox 0 0 100 140 aprox) -->
+ <g id="bow">
+  <path class="ink" d="M50 52 C30 20 6 22 8 46 C10 66 34 64 50 54 C66 64 90 66 92 46 C94 22 70 20 50 52Z"/>
+  <path class="ink" d="M50 54 C42 74 30 96 22 118 M50 54 C58 76 72 96 82 116"/>
+  <path class="ink" d="M24 30 C20 40 20 52 28 60 M17 34 C15 46 20 56 24 62 M76 30 C80 40 80 52 72 60 M83 34 C85 46 80 56 76 62"/>
+  <path class="ink" d="M46 50 C48 46 52 46 54 50 C56 54 52 58 48 58 C44 56 44 52 46 50Z"/>
+ </g>
+ <g id="ginger">
+  <path class="ink" d="M50 8 C34 8 28 22 34 34 C36 38 34 42 28 42 C18 36 8 38 6 50 C6 60 16 62 28 56 L36 52 C36 64 32 76 24 88 C16 98 22 112 34 108 C44 104 46 94 50 90 C54 94 56 104 66 108 C78 112 84 98 76 88 C68 76 64 64 64 52 L72 56 C84 62 94 60 94 50 C92 38 82 36 72 42 C66 42 64 38 66 34 C72 22 66 8 50 8Z"/>
+  <circle class="ink" cx="43" cy="22" r="1.6" style="fill:#7b2a35"/><circle class="ink" cx="57" cy="22" r="1.6" style="fill:#7b2a35"/>
+  <path class="ink" d="M42 30 Q50 37 58 30"/>
+  <path class="ink" d="M34 42 Q50 50 66 42 M34 46 Q50 54 66 46"/>
+  <circle cx="50" cy="66" r="2" style="fill:#7b2a35"/><circle cx="50" cy="80" r="2" style="fill:#7b2a35"/>
+  <path class="ink" d="M52 46 C54 58 58 62 56 70 M58 46 C60 56 62 60 60 66"/>
+  <circle cx="12" cy="52" r="1.2" style="fill:#7b2a35"/><circle cx="88" cy="52" r="1.2" style="fill:#7b2a35"/>
+ </g>
+ <g id="tree">
+  <path class="inkg" d="M50 6 L47 16 L56 12 L50 6 M50 16 L28 54 L40 50 L18 90 L32 86 L8 128 L92 128 L68 86 L82 90 L60 50 L72 54Z"/>
+  <path class="inkg" d="M44 34 C40 40 54 44 48 50 M52 62 C44 66 62 72 50 78 M40 86 C34 94 58 98 44 106 M58 100 C50 108 70 112 58 120 M30 112 C26 116 40 120 36 124"/>
+  <g class="ink" style="stroke-width:1.8"><path d="M40 52 l-6 -3 l1 7z M62 72 l7 -3 l-1 7z M34 98 l-6 -3 l1 7z M66 108 l7 -3 l-1 7z M48 30 l-5 -3 l0 6z M52 90 l6 -3 l-1 6z"/></g>
+ </g>
+ <g id="nut">
+  <path class="ink" d="M30 40 L30 10 L36 4 L64 4 L70 10 L70 40 Z"/>
+  <path class="ink" d="M50 10 l2.4 5 5.2 .6 -3.8 3.6 1 5.2 -4.8 -2.6 -4.8 2.6 1 -5.2 -3.8 -3.6 5.2 -.6z" style="stroke-width:1.5"/>
+  <path class="ink" d="M26 40 H74 M32 44 C30 56 36 64 50 64 C64 64 70 56 68 44"/>
+  <path class="ink" d="M38 50 h6 M56 50 h6 M40 58 Q50 66 60 58"/>
+  <path class="ink" d="M32 64 C28 74 34 82 50 82 C66 82 72 74 68 64"/>
+  <path class="ink" d="M30 84 H70 L74 118 H26Z M26 90 H74"/>
+  <circle cx="50" cy="96" r="2.4" class="ink"/><circle cx="50" cy="106" r="2.4" class="ink"/>
+  <path class="ink" d="M26 84 L12 100 L14 118 M74 84 L90 94 L88 112"/>
+  <path class="ink" d="M30 118 L28 150 H42 L44 118 M56 118 L58 150 H72 L70 118"/>
+  <path class="ink" d="M88 112 L96 30 L100 34 L94 114" />
+ </g>
+ <g id="disco">
+  <path class="inkg" d="M50 0 V16"/>
+  <circle class="inkg" cx="50" cy="48" r="32"/>
+  <path class="inkg" d="M18 48 Q50 38 82 48 M22 34 Q50 26 78 34 M22 62 Q50 72 78 62 M30 22 Q50 18 70 22 M30 74 Q50 78 70 74"/>
+  <path class="inkg" d="M50 16 Q36 48 50 80 M50 16 Q64 48 50 80 M50 16 Q22 48 50 80 M50 16 Q78 48 50 80"/>
+  <path class="inkg" d="M40 8 h20"/>
+ </g>
+ <g id="spark"><path d="M0 -9 L2 -2 L9 0 L2 2 L0 9 L-2 2 L-9 0 L-2 -2Z"/></g>
+ <g id="star6"><path d="M0 -8 V8 M-7 -4 L7 4 M-7 4 L7 -4" stroke-width="1.8" stroke-linecap="round"/></g>
+</defs>
+<rect width="1080" height="1350" filter="url(#fib)"/>
+<path d="M-20 300 C200 260 300 420 560 380 S900 200 1100 260" stroke="#c9c3bd" stroke-width="1.5" fill="none" opacity=".5"/>
+<path d="M-20 980 C180 1020 320 900 600 960 S900 1100 1100 1020" stroke="#c9c3bd" stroke-width="1.2" fill="none" opacity=".45"/>
+<g id="scene"></g>
+</svg>
+<div style="position:absolute;left:0;right:0;bottom:44px;text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:30px;color:#8a6a60;letter-spacing:.04em">sobre plato · navidad</div>
+</div>
+<script>
+const NS='http://www.w3.org/2000/svg', scene=document.getElementById('scene');
+const el=(t,a,p=scene)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+// borde festoneado
+function scallop(w,h,r){let nx=Math.round(w/(r*2)),ny=Math.round(h/(r*2));const sx=w/nx,sy=h/ny;let d=`M0 0`;
+ for(let i=0;i<nx;i++)d+=` a${sx/2} ${r*.7} 0 0 1 ${sx} 0`;
+ for(let i=0;i<ny;i++)d+=` a${r*.7} ${sy/2} 0 0 1 0 ${sy}`;
+ for(let i=0;i<nx;i++)d+=` a${sx/2} ${r*.7} 0 0 1 ${-sx} 0`;
+ for(let i=0;i<ny;i++)d+=` a${r*.7} ${sy/2} 0 0 1 0 ${-sy}`;return d+'Z'}
+function sticker(id,x,y,s,rot,shadow=true,w=100,h=140){
+ const g=el('g',{transform:`translate(${x} ${y}) rotate(${rot}) scale(${s}) translate(${-w/2} ${-h/2})`,filter:shadow?'url(#shs)':''});
+ const gd=el('g',{class:'diew'},g);el('use',{href:'#'+id},gd);
+ // relleno blanco de recorte
+ const u2=el('use',{href:'#'+id},g); u2.setAttribute('style','filter:url(#wob)');
+ return g}
+function spk(x,y,s,c,id='spark'){const g=el('g',{transform:`translate(${x} ${y}) scale(${s})`,fill:id=='spark'?c:'none',stroke:id=='spark'?'none':c});el('use',{href:'#'+id},g)}
+function card(x,y,rot,w,h,name,hero){
+ const g=el('g',{transform:`translate(${x} ${y}) rotate(${rot})`});
+ const sc=scallop(w,h,hero?20:15);
+ const p=el('path',{d:sc,transform:`translate(${-w/2} ${-h/2})`,fill:'#f4ecda',filter:'url(#sh)'},g);
+ el('path',{d:sc,transform:`translate(${-w/2} ${-h/2})`,fill:'url(#none)',style:'filter:url(#grain)',opacity:'.9'},g).setAttribute('fill','#f4ecda');
+ el('path',{d:sc,transform:`translate(${-w/2+6} ${-h/2+6}) scale(${(w-12)/w} ${(h-12)/h})`,fill:'none',stroke:'#e4d6b8','stroke-width':1.4},g);
+ const k=w/420;
+ const t1=el('text',{x:0,y:-h*.06,'text-anchor':'middle',class:'script','font-size':74*k},g);t1.textContent='Merry';
+ const t2=el('text',{x:6*k,y:h*.06+8*k,'text-anchor':'middle',class:'script','font-size':74*k},g);t2.textContent='Christmas';
+ const t3=el('text',{x:0,y:h*.32,'text-anchor':'middle',class:'script','font-size':46*k,transform:`rotate(-3 0 ${h*.32})`},g);t3.textContent=name;
+ [t1,t2,t3].forEach(t=>t.setAttribute('style','filter:url(#wob)'));
+ const R='#b8363f',Gk='#2f4a3c';
+ [[-.22,-.33,.9,R],[.12,-.2,.7,Gk],[.28,.04,.6,R],[-.3,.14,.8,R],[-.16,.3,.6,Gk],[.3,.26,.55,Gk]].forEach(([a,b,s,c],i)=>{
+   const q=el('g',{transform:`translate(${a*w} ${b*h}) scale(${s*k*1.1})`,fill:c,stroke:c},g);el('use',{href:i%2?'#star6':'#spark'},q)});
+ return g}
+// ---- escena ----
+const cards=[
+ {x:185,y:230,rot:-6,w:250,h:360,name:'Marion',st:[['tree',95,330,.55,-8]]},
+ {x:895,y:230,rot:5,w:250,h:360,name:'Luis',st:[['nut',985,150,.6,6]]},
+ {x:185,y:1120,rot:4,w:250,h:360,name:'Angel',st:[['ginger',265,1245,.5,10]]},
+ {x:895,y:1120,rot:-4,w:250,h:360,name:'Sofía',st:[['bow',985,985,.6,18]]},
+];
+cards.forEach(c=>{card(c.x,c.y,c.rot,c.w,c.h,c.name,false);c.st.forEach(a=>sticker(...a))});
+card(540,675,-2,430,620,'Abigail',true);
+sticker('nut',365,430,1.2,-8);
+sticker('bow',735,425,1.15,14);
+sticker('disco',545,420,.7,0,true,100,100);
+sticker('tree',400,880,1.1,-6);
+sticker('ginger',715,905,1.05,8);
+sticker('disco',90,660,.45,10,true,100,100);sticker('bow',1000,640,.5,-20);
+</script></body></html>
