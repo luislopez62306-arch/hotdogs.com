@@ -4,7 +4,7 @@ INK={'r':'#7a2432','g':'#23362b'}
 def st(k,cx,cy,scale,rot=0,shadow=True):
     d=S[k];w,h=d['w'],d['h']
     return f'''<g transform="translate({cx} {cy}) rotate({rot}) scale({scale}) translate({-w/2} {-h/2})" {'filter="url(#shs)"' if shadow else ''}>
-<path d="{d['sil']}" fill="#fffdf8" fill-rule="evenodd"/><path d="{d['ink']}" fill="{INK[d['color']]}" fill-rule="evenodd" filter="url(#ink)"/></g>'''
+<path d="{d['sil']}" fill="#fffdf8" fill-rule="evenodd" stroke="#f1ece2" stroke-width="2"/><path d="{d['ink']}" fill="{INK[d['color']]}" fill-rule="evenodd" filter="url(#ink)"/></g>'''
 def wavy(w,h,N=1600):
     per=2*(w+h);pts=[]
     p=[random.uniform(0,6.28) for _ in range(6)]
@@ -43,13 +43,13 @@ html=f'''<!DOCTYPE html><html><head><meta charset="utf-8"><link href="https://fo
 </g>
 <g id="art">
 {sp}
-<g filter="url(#txt)"><text class="t" x="600" y="850" font-size="190" text-anchor="middle">Merry</text>
-<text class="t" x="610" y="1000" font-size="190" text-anchor="middle">Christmas</text>
-<text class="t" x="585" y="1180" font-size="100" text-anchor="middle" transform="rotate(-4 585 1180)">Abigail</text></g>
+<g filter="url(#txt)"><text class="t" x="600" y="850" font-size="200" text-anchor="middle">Merry</text>
+<text class="t" x="610" y="1000" font-size="200" text-anchor="middle">Christmas</text>
+<text class="t" x="585" y="1180" font-size="108" text-anchor="middle" transform="rotate(-4 585 1180)">Abigail</text></g>
 {st('nut',300,560,.52,-5)}
 {st('bow',895,540,.52,8)}
 {st('disco',600,500,.42,0)}
-{st('tree',345,1280,.5,-3)}
+{st('tree',335,1275,.52,-3)}
 {st('ginger',850,1295,.5,6)}
 </g></svg>
 <svg id="p2" xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">
