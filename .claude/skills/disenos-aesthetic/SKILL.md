@@ -38,6 +38,7 @@ Lee y sigue **`references/prompt-maestro.md`** en cada encargo: rol de creador d
 | carrusel / contar una historia | R3 panorámico (`templates/carrusel-panoramico.html`) |
 | mockup de papelería, catálogo, temporada | R1 moño + etiqueta o R2 invitación abierta (`templates/etiqueta-foto.html`) |
 | publicidad de invitación digital | R6 celular + secciones reales recortadas |
+| nivel de agencia, publicidad conceptual, o ya rechazó capturas y plantillas | `references/produccion-3d.md`: idea como objeto, escena en Blender y texto vivo |
 | "que no se vea de IA" | §7b + imprimir sobre foto real |
 
 ## 1b. Preferencias aprendidas del usuario (respétalas siempre)
